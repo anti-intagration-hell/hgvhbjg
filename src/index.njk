@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="/css/home.css">
+
+<container class=dropdown>
+  <button onclick="myFunction()" class="dropbtn">All Catagories</button>
+  <div id="myDropdown" class="dropdown-content">
+  <div>
+  {% for tag, notes in collections.tags %}
+      <a href="/tags/{{ tag }}/">{{ tag }}</a>
+  {% endfor %}
+  </div>
+  </div>
+</container>
+
+<div class=notes>
+  <h1 class=notes>All Notes</h1>
+
+  {% for note in collections.notes %}
+      <a class=notes href="{{ note.url }}">{{ note.data.title }}</a>
+  {% endfor %}
+</div>
+
+  <script>
+  function myFunction() {
+  document.getElementById("myDropdown").classList.toggle("show");
+}
+
+window.onclick = function(event) {
+  if (!event.target.matches('.dropbtn')) {
+    var dropdowns = document.getElementsByClassName("dropdown-content");
+    var i;
+    for (i = 0; i < dropdowns.length; i++) {
+      var openDropdown = dropdowns[i];
+      if (openDropdown.classList.contains('show')) {
+        openDropdown.classList.remove('show');
+      }
+    }
+  }
+}
+  </script>one;
+  position: absolute;
+  background-color: rgb(239, 239, 239);
+  min-width: 160px;
+  box-shadow
